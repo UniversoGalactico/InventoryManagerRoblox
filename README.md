@@ -8,7 +8,7 @@ One server-side ModuleScript. No dependencies.
 
 Imagine a player crafts a sword without enough room in their bag. Rather than taking their materials and then failing to award the sword, the inventory rejects the entire operation. The same rule applies to trading.
 
-**Release status:** Version `1.0.0` keeps the Studio-tested implementation unchanged except for version metadata. The maintainer reported all Studio checks passed; the official release is gated on successful native Luau and portable Lua CI.
+**Stable release:** [v1.0.0](https://github.com/UniversoGalactico/InventoryManagerRoblox/releases/tag/v1.0.0) is published. The [release CI](https://github.com/UniversoGalactico/InventoryManagerRoblox/actions/runs/46090817114) passed native Luau and portable Lua checks. The maintainer reported all Studio checks passed on the implementation before the version-only change. This is regression evidence, not a production certification.
 
 [Guía en español](docs/GUIA_ES.md) · [API reference](docs/API.md) · [Game examples](docs/EXAMPLES.md) · [Testing](docs/TESTING.md) · [Audit](AUDIT.md)
 
