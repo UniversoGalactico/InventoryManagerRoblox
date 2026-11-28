@@ -6,7 +6,9 @@ One server-side ModuleScript. No dependencies.
 
 [![Tests](https://github.com/UniversoGalactico/InventoryManagerRoblox/actions/workflows/tests.yml/badge.svg)](https://github.com/UniversoGalactico/InventoryManagerRoblox/actions/workflows/tests.yml) · [Releases](https://github.com/UniversoGalactico/InventoryManagerRoblox/releases) · [MIT](LICENSE)
 
-Imagine a player crafts a sword without enough room in their bag. Rather than taking their materials and then failing to award the sword, the inventory rejects the entire operation. The same rule applies to trading. Version `1.0.0` keeps the Studio-tested implementation unchanged except for version metadata. The maintainer reported all Studio checks passed; the official release is gated on successful native Luau and portable Lua CI.
+Imagine a player crafts a sword without enough room in their bag. Rather than taking their materials and then failing to award the sword, the inventory rejects the entire operation. The same rule applies to trading.
+
+**Release status:** Version `1.0.0` keeps the Studio-tested implementation unchanged except for version metadata. The maintainer reported all Studio checks passed; the official release is gated on successful native Luau and portable Lua CI.
 
 [Guía en español](docs/GUIA_ES.md) · [API reference](docs/API.md) · [Game examples](docs/EXAMPLES.md) · [Testing](docs/TESTING.md) · [Audit](AUDIT.md)
 
