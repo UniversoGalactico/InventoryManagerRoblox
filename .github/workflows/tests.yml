@@ -1,0 +1,73 @@
+name: InventoryManager tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  native-luau:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: luau-lang/luau
+          ref: '0.748'
+          path: .luau-toolchain
+          persist-credentials: false
+      - run: cmake -S .luau-toolchain -B /tmp/luau-build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build /tmp/luau-build --target Luau.Repl.CLI -j 2
+      - name: Native core suites
+        run: |
+          for file in run directed fuzz exhaustive numeric configuration capacity; do
+            /tmp/luau-build/luau tests/$file.lua || exit 1
+          done
+  portable-lua:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y lua5.4
+      - name: Portable core and resource suites
+        run: |
+          for file in run directed fuzz exhaustive numeric configuration capacity resource; do
+            lua5.4 tests/$file.lua || exit 1
+          done
+      - run: python3 tests/mutation.py --runner lua5.4
+      - run: python3 tools/check_package.py
+  publish-v1:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [native-luau, portable-lua]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency:
+      group: inventorymanager-release-v1
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish v1.0.0 once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ "$(git hash-object InventoryManagerRoblox.lua)" != "e5ea121dc0a61e894d67750ebb85df307b4ce7da" ]; then
+            echo "Not the exact v1.0.0 implementation; skipping."
+            exit 0
+          fi
+          if gh release view v1.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "v1.0.0 already exists; leaving it unchanged."
+            exit 0
+          fi
+          gh release create v1.0.0 InventoryManagerRoblox.lua examples/InventoryManager_Studio_Test.rbxmx \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "InventoryManagerRoblox 1.0.0" \
+            --notes-file docs/RELEASE_1.0.0.md \
+            --latest
