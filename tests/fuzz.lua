@@ -1,6 +1,5 @@
-do
-local I = require(_VERSION == 'Luau' and '../InventoryManagerRoblox' or 'InventoryManagerRoblox')
 -- Independent full-copy model: no incremental slot accounting or shared plans.
+local I = require(_VERSION == 'Luau' and '../InventoryManagerRoblox' or 'InventoryManagerRoblox')
 local seed, checks = 883217, 0
 local function rand(n) seed = (seed * 48271) % 2147483647; return seed % n + 1 end
 local function eq(actual, expected, label)
